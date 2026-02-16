@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menú Digital - El Buen Sabor</title>
+
+<style>
+body{
+    font-family: 'Segoe UI', sans-serif;
+    margin:0;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    background-size: 400% 400%;
+    animation: fondoAnimado 12s ease infinite;
+    color:#ffffff;
+}
+
+@keyframes fondoAnimado{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+header{
+    text-align:center;
+    padding:25px;
+}
+
+.tabs{
+    display:flex;
+    justify-content:center;
+    background: rgba(255,255,255,0.05);
+}
+
+.tabs button{
+    flex:1;
+    padding:15px;
+    border:none;
+    background:transparent;
+    font-size:16px;
+    cursor:pointer;
+    font-weight:bold;
+    color:white;
+}
+
+.tabs button.active{
+    background:#00c6ff;
+    color:black;
+    border-radius:8px;
+}
+
+.section{
+    display:none;
+    padding:20px;
+}
+.section.active{
+    display:block;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap:20px;
+}
+
+.card{
+    background: rgba(255,255,255,0.08);
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 8px 20px rgba(0,0,0,0.3);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card img{
+    width:100%;
+    height:160px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:15px;
+}
+
+.price{
+    font-weight:bold;
+    font-size:18px;
+    color:#00e5ff;
+}
+
+.desc{
+    font-size:14px;
+    margin:8px 0;
+    color:#dcdcdc;
+}
+
+.card button{
+    width:100%;
+    padding:8px;
+    background:#00c6ff;
+    border:none;
+    border-radius:8px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* ===== CARRITO ===== */
+
+#carrito{
+    position:fixed;
+    bottom:0;
+    width:100%;
+    background:#111;
+    padding:15px;
+    max-height:45%;
+    overflow-y:auto;
+}
+
+.item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:8px;
+    font-size:14px;
+}
+
+.controles button{
+    margin:0 3px;
+    padding:2px 6px;
+    border:none;
+    cursor:pointer;
+    border-radius:4px;
+}
+
+.mas{ background:#00c853; color:white;}
+.menos{ background:#ffab00; color:black;}
+.eliminar{ background:red; color:white;}
+
+.total{
+    font-weight:bold;
+    margin-top:10px;
+}
+
+.vaciar{
+    background:red;
+    border:none;
+    padding:6px 12px;
+    color:white;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.whatsapp{
+    background:#25D366;
+    border:none;
+    padding:6px 12px;
+    color:white;
+    border-radius:6px;
+    cursor:pointer;
+    margin-left:10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🌽 Elotes El Buen Sabor</h1>
+<p>¡Más sabor, más variedad!</p>
+</header>
+
+<div class="tabs">
+<button class="active" onclick="mostrar('elotes', this)">🌽 Elotes</button>
+<button onclick="mostrar('antojitos', this)">🔥 Antojitos</button>
+<button onclick="mostrar('bebidas', this)">🥤 Bebidas</button>
+</div>
+
+<!-- ===== ELOTES ===== -->
+<div id="elotes" class="section active">
+<div class="grid">
+
+<div class="card">
+<img src="elote1.jpg">
+<div class="card-content">
+<h3>Elote clásico</h3>
+<div class="price">$35</div>
+<div class="desc">Con mayonesa, queso y chile.</div>
+<button onclick="agregar('Elote clásico',35)">Agregar</button>
+</div>
+</div>
+
+<div class="card">
+<img src="elote2.jfif">
+<div class="card-content">
+<h3>Elote especial</h3>
+<div class="price">$45</div>
+<div class="desc">Con mantequilla, queso extra y salsa especial.</div>
+<button onclick="agregar('Elote especial',45)">Agregar</button>
+</div>
+</div>
+
+<div class="card">
+<img src="elote3.jfif">
+<div class="card-content">
+<h3>Elote con Takis</h3>
+<div class="price">$50</div>
+<div class="desc">Cubierto con Takis triturados y salsa.</div>
+<button onclick="agregar('Elote con Takis',50)">Agregar</button>
+</div>
+</div>
+
+<div class="card">
+<img src="elote4.jfif">
+<div class="card-content">
+<h3>Esquite chico</h3>
+<div class="price">$30</div>
+<div class="desc">Vaso pequeño con mantequilla y chile.</div>
+<button onclick="agregar('Esquite chico',30)">Agregar</button>
+</div>
+</div>
+
+<div class="card">
+<img src="elote5.jfif">
+<div class="card-content">
+<h3>Esquite grande</h3>
+<div class="price">$40</div>
+<div class="desc">Vaso grande con queso y limón.</div>
+<button onclick="agregar('Esquite grande',40)">Agregar</button>
+</div>
+</div>
+
+<div class="card">
+<img src="elote1.jpg">
+<div class="card-content">
+<h3>Esquite premium</h3>
+<div class="price">$55</div>
+<div class="desc">Con queso extra, salsa especial y topping crujiente.</div>
+<button onclick="agregar('Esquite premium',55)">Agregar</button>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- ===== ANTOJITOS ===== -->
+<div id="antojitos" class="section">
+<div class="grid">
+
+<div class="card">
+<div class="card-content">
+<h3>Dorilocos</h3>
+<div class="price">$45</div>
+<div class="desc">Con cueritos, elote y salsa.</div>
+<button onclick="agregar('Dorilocos',45)">Agregar</button>
+</div>
+</div>
+
+<div class="card">
+<div class="card-content">
+<h3>Tostilocos</h3>
+<div class="price">$45</div>
+<div class="desc">Con pepino, jícama y limón.</div>
+<button onclick="agregar('Tostilocos',45)">Agregar</button>
+</div>
+</div>
+
+<div class="card">
+<div class="card-content">
+<h3>Chilindrinas</h3>
+<div class="price">$50</div>
+<div class="desc">Con crema, cueritos y salsa.</div>
+<button onclick="agregar('Chilindrinas',50)">Agregar</button>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- ===== BEBIDAS ===== -->
+<div id="bebidas" class="section">
+<div class="grid">
+
+<div class="card">
+<div class="card-content">
+<h3>Licuado de fresa</h3>
+<div class="price">$35</div>
+<div class="desc">Natural con leche.</div>
+<button onclick="agregar('Licuado de fresa',35)">Agregar</button>
+</div>
+</div>
+
+<div class="card">
+<div class="card-content">
+<h3>Coca-Cola</h3>
+<div class="price">$25</div>
+<div class="desc">355ml fría.</div>
+<button onclick="agregar('Coca-Cola',25)">Agregar</button>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- ===== CARRITO ===== -->
+<div id="carrito">
+<div id="lista"></div>
+<div class="total">Total: $<span id="total">0</span></div>
+<br>
+<button class="vaciar" onclick="vaciar()">Vaciar</button>
+<button class="whatsapp" onclick="enviarWhatsApp()">Enviar por WhatsApp</button>
+</div>
+
+<script>
+let carrito = {};
+
+function agregar(nombre, precio){
+if(carrito[nombre]){
+carrito[nombre].cantidad++;
+}else{
+carrito[nombre]={precio:precio,cantidad:1};
+}
+actualizar();
+}
+
+function cambiarCantidad(nombre, cambio){
+carrito[nombre].cantidad+=cambio;
+if(carrito[nombre].cantidad<=0){
+delete carrito[nombre];
+}
+actualizar();
+}
+
+function eliminar(nombre){
+delete carrito[nombre];
+actualizar();
+}
+
+function vaciar(){
+carrito={};
+actualizar();
+}
+
+function actualizar(){
+let lista=document.getElementById("lista");
+lista.innerHTML="";
+let total=0;
+
+for(let producto in carrito){
+let item=carrito[producto];
+total+=item.precio*item.cantidad;
+
+lista.innerHTML+=`
+<div class="item">
+<div>${producto} x${item.cantidad}</div>
+<div class="controles">
+<button class="mas" onclick="cambiarCantidad('${producto}',1)">+</button>
+<button class="menos" onclick="cambiarCantidad('${producto}',-1)">-</button>
+<button class="eliminar" onclick="eliminar('${producto}')">X</button>
+</div>
+</div>`;
+}
+
+document.getElementById("total").innerText=total;
+}
+
+function enviarWhatsApp(){
+let telefono="2219653560";
+let mensaje="Hola, quiero hacer este pedido:%0A";
+let total=0;
+
+for(let producto in carrito){
+let item=carrito[producto];
+mensaje+=`- ${producto} x${item.cantidad}%0A`;
+total+=item.precio*item.cantidad;
+}
+
+mensaje+=`%0ATotal: $${total}`;
+window.open(`https://wa.me/${telefono}?text=${mensaje}`);
+}
+
+function mostrar(seccion,boton){
+document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+document.getElementById(seccion).classList.add('active');
+boton.classList.add('active');
+}
+</script>
+
+</body>
+</html>
